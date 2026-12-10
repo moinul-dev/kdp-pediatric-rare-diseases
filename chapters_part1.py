@@ -164,6 +164,10 @@ CHAPTERS_PART1 = [
                     "Objective measurement replaces subjective impression. Inner canthal, outer canthal, and interpupillary distances should be measured with a rigid millimeter ruler and compared against age-matched normative curves before labeling hypertelorism or telecanthus. Similarly, occipitofrontal head circumference, standing height, sitting height, and arm span quantify microcephaly, macrocephaly, and skeletal disproportion.",
                     "KEY POINT: Always measure parental head circumferences and heights during the clinic visit; familial macrocephaly or benign constitutional short stature frequently explains an apparent pediatric outlier without invasive testing."
                 ],
+                "figure": {
+                    "file": "fig3_1.jpg",
+                    "caption": "Figure 3.1. Subtle Dysmorphic Features in Children with Delayed Rare Disease Diagnosis"
+                },
                 "table": {
                     "headers": ["Bedside Observation", "Standardized HPO Term", "Diagnostic Utility"],
                     "widths": [0.32, 0.34, 0.34],
@@ -217,6 +221,10 @@ CHAPTERS_PART1 = [
                     "Autosomal recessive disorders characteristically affect siblings of either sex born to unaffected carrier parents, with a twenty-five percent recurrence risk per pregnancy. X-linked conditions predominantly affect males connected through unaffected or mildly manifesting carrier females, with complete absence of male-to-male transmission.",
                     "KEY POINT: Mitochondrial DNA is inherited exclusively from the mother; a disorder transmitted by an affected mother to both sons and daughters—but never by an affected father—points directly to mitochondrial genome pathology."
                 ],
+                "figure": {
+                    "file": "fig4_1.jpg",
+                    "caption": "Figure 4.1. Three-Generation Pedigree Illustrating Autosomal Recessive Inheritance"
+                },
                 "table": {
                     "headers": ["Inheritance Mode", "Cardinal Pedigree Signal", "Typical Recurrence Risk"],
                     "widths": [0.28, 0.44, 0.28],

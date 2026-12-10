@@ -44,7 +44,7 @@ def draw_chrome(c, page_num):
 
 
 def draw_clinical_growth_chart(c, x, y_top, width, height):
-    """Crisp clinical percentile growth deceleration chart matching Figure 1.2"""
+    """Crisp clinical percentile growth deceleration chart for Chapter 1"""
     c.saveState()
     c.setFillColor(colors.white)
     c.setStrokeColor(LINE_GRAY)
@@ -56,7 +56,6 @@ def draw_clinical_growth_chart(c, x, y_top, width, height):
     gw = width - 0.90 * inch
     gh = height - 0.62 * inch
 
-    # Grid lines
     c.setStrokeColor(colors.Color(225/255, 228/255, 232/255))
     c.setLineWidth(0.4)
     for i in range(13):
@@ -70,7 +69,6 @@ def draw_clinical_growth_chart(c, x, y_top, width, height):
     c.setLineWidth(0.9)
     c.rect(gx0, gy0, gw, gh, fill=0, stroke=1)
 
-    # Percentile reference curves
     curves = [
         (colors.Color(160/255, 95/255, 130/255), [0.18, 0.36, 0.50, 0.61, 0.70, 0.77, 0.83, 0.88, 0.92, 0.95, 0.97, 0.98, 0.99], "95th"),
         (colors.Color(75/255, 135/255, 110/255), [0.14, 0.30, 0.43, 0.53, 0.61, 0.68, 0.74, 0.79, 0.83, 0.86, 0.89, 0.91, 0.93], "75th"),
@@ -93,7 +91,6 @@ def draw_clinical_growth_chart(c, x, y_top, width, height):
         c.setFont("Helvetica", 6.2)
         c.drawString(gx0 + gw + 3, gy0 + gh * pts[-1] - 2, lbl)
 
-    # Patient trajectory showing deceleration at 9 months
     patient_pts = [0.13, 0.29, 0.42, 0.51, 0.50, 0.44, 0.37, 0.30, 0.24, 0.19, 0.14, 0.10, 0.08]
     c.setStrokeColor(colors.Color(24/255, 58/255, 92/255))
     c.setLineWidth(1.6)
@@ -110,7 +107,6 @@ def draw_clinical_growth_chart(c, x, y_top, width, height):
     for idx, val in enumerate(patient_pts):
         c.circle(gx0 + (gw / 12.0) * idx, gy0 + gh * val, 2.2, fill=1, stroke=0)
 
-    # Red callout arrow at point of deceleration (month 9 -> idx 3)
     dec_x = gx0 + (gw / 12.0) * 3
     dec_y = gy0 + gh * patient_pts[3]
     c.setStrokeColor(colors.Color(185/255, 42/255, 38/255))
@@ -121,7 +117,6 @@ def draw_clinical_growth_chart(c, x, y_top, width, height):
     c.drawCentredString(dec_x, dec_y - 0.58 * inch, "point of")
     c.drawCentredString(dec_x, dec_y - 0.69 * inch, "deceleration")
 
-    # Axis labels
     c.setFillColor(INK)
     c.setFont("Helvetica", 7.0)
     months = ["0", "3", "6", "9", "12", "15", "18", "21", "24", "27", "30", "33", "36"]
@@ -138,7 +133,6 @@ def draw_clinical_growth_chart(c, x, y_top, width, height):
 
 
 def render_pdf_book(pdf_path, toc_map=None):
-    """Two-pass renderer: pass 1 collects exact page numbers for TOC; pass 2 writes final PDF."""
     is_dry = toc_map is None
     if is_dry:
         toc_map = {}
@@ -174,7 +168,7 @@ def render_pdf_book(pdf_path, toc_map=None):
     c.drawCentredString(W / 2, 1.45 * inch, "Academic Medical Press • Printed in the United States of America")
     c.showPage()
 
-    # PAGE 2: Copyright & Medical Disclaimer (Matching reference screenshot)
+    # PAGE 2: Copyright & Medical Disclaimer
     page_num = 2
     draw_chrome(c, page_num)
     y = TOP_Y
@@ -206,7 +200,7 @@ def render_pdf_book(pdf_path, toc_map=None):
     c.showPage()
     page_num += 1
 
-    # PAGES 3-6: TABLE OF CONTENTS (4 dedicated pages with dotted leaders)
+    # PAGES 3-6: TABLE OF CONTENTS
     toc_pages_count = 4
     toc_entries = [("PREFACE", "preface", True)]
     for ch in ALL_CHAPTERS:
@@ -295,12 +289,10 @@ def render_pdf_book(pdf_path, toc_map=None):
         return cur_y, cur_pg
 
     for ch in ALL_CHAPTERS:
-        # Always start each chapter on a fresh page
         toc_map[f"ch_{ch['num']}"] = page_num
         draw_chrome(c, page_num)
         y = TOP_Y
 
-        # Centered Bold Chapter Title + Horizontal Rule (Matching Figure 18 screenshot)
         c.setFillColor(INK)
         c.setFont("Times-Bold", 17)
         title_lines = simpleSplit(f"CHAPTER {ch['num']}: {ch['title'].upper()}", "Times-Bold", 17, CONTENT_W)
@@ -311,7 +303,6 @@ def render_pdf_book(pdf_path, toc_map=None):
         c.line(MARGIN, y + 0.06 * inch, W - MARGIN, y + 0.06 * inch)
         y -= 0.22 * inch
 
-        # Learning Objectives Box
         c.setFont("Times-Bold", 10.5)
         c.drawString(MARGIN, y, "Learning Objectives")
         y -= 0.22 * inch
@@ -324,7 +315,6 @@ def render_pdf_book(pdf_path, toc_map=None):
                 y -= 0.19 * inch
         y -= 0.16 * inch
 
-        # Intro paragraphs
         for ip in ch["intro"]:
             p_lines = simpleSplit(ip, "Times-Roman", 10.2, CONTENT_W)
             y, page_num = ensure_space(len(p_lines) * 0.195 * inch + 0.12 * inch, y, page_num)
@@ -334,7 +324,6 @@ def render_pdf_book(pdf_path, toc_map=None):
                 y -= 0.195 * inch
             y -= 0.12 * inch
 
-        # Sections
         for s_idx, sec in enumerate(ch["sections"]):
             y, page_num = ensure_space(0.85 * inch, y, page_num)
             toc_map[f"ch_{ch['num']}_s_{s_idx}"] = page_num
@@ -376,17 +365,16 @@ def render_pdf_book(pdf_path, toc_map=None):
                         y -= 0.195 * inch
                     y -= 0.12 * inch
 
-            # Optional Clinical Figure (Realistic image if uploaded, or crisp clinical growth chart)
             if "figure" in sec:
                 fig = sec["figure"]
-                fig_h = 2.65 * inch
+                fig_h = 2.85 * inch
                 y, page_num = ensure_space(fig_h + 0.45 * inch, y, page_num)
                 img_file = fig.get("file", "")
                 if img_file and os.path.exists(img_file):
                     clean_fig = f"output/_clean_{os.path.basename(img_file)}.png"
                     with Image.open(img_file) as im:
                         im.convert("RGB").save(clean_fig, format="PNG")
-                    c.drawImage(clean_fig, MARGIN + 0.35 * inch, y - fig_h, width=CONTENT_W - 0.70 * inch, height=fig_h, preserveAspectRatio=True, anchor='c')
+                    c.drawImage(clean_fig, MARGIN + 0.25 * inch, y - fig_h, width=CONTENT_W - 0.50 * inch, height=fig_h, preserveAspectRatio=True, anchor='c')
                 else:
                     draw_clinical_growth_chart(c, MARGIN + 0.35 * inch, y, CONTENT_W - 0.70 * inch, fig_h)
                 y -= fig_h + 0.16 * inch
@@ -395,7 +383,6 @@ def render_pdf_book(pdf_path, toc_map=None):
                 c.drawCentredString(W / 2, y, fig["caption"])
                 y -= 0.26 * inch
 
-            # Optional Structured Clinical Table (Matching reference Figure 1.2 page)
             if "table" in sec:
                 tbl = sec["table"]
                 headers = tbl["headers"]
@@ -403,7 +390,6 @@ def render_pdf_book(pdf_path, toc_map=None):
                 col_ws = [CONTENT_W * w_ratio for w_ratio in tbl["widths"]]
                 y, page_num = ensure_space(0.35 * inch + len(rows) * 0.48 * inch, y, page_num)
 
-                # Table Header
                 c.setFillColor(TBL_HEAD)
                 c.rect(MARGIN, y - 0.26 * inch, CONTENT_W, 0.26 * inch, fill=1, stroke=0)
                 c.setFillColor(colors.white)
@@ -415,7 +401,6 @@ def render_pdf_book(pdf_path, toc_map=None):
                 y -= 0.26 * inch
 
                 for r_i, row in enumerate(rows):
-                    # Calculate dynamic row height
                     cell_lines = [simpleSplit(cell, "Times-Roman", 9.2, cw - 0.16 * inch) for cell, cw in zip(row, col_ws)]
                     max_l = max(len(cl) for cl in cell_lines)
                     rh = max(0.30 * inch, max_l * 0.17 * inch + 0.12 * inch)
@@ -439,7 +424,6 @@ def render_pdf_book(pdf_path, toc_map=None):
         c.showPage()
         page_num += 1
 
-    # Ensure even total page count (KDP standard)
     total_pages = page_num - 1
     if total_pages % 2 == 1:
         draw_chrome(c, page_num)
@@ -475,7 +459,6 @@ def build_cover(pdf_path, pages):
     c.setFillColor(TEAL_DARK)
     c.rect(spine_x0, 0, spine_w, total_h, fill=1, stroke=0)
 
-    # Front Cover Image
     for candidate in ("front_cover.jpg", "front_cover.jpeg", "front_cover.png"):
         if os.path.exists(candidate):
             clean_png = "output/_clean_front_cover.png"
@@ -484,7 +467,6 @@ def build_cover(pdf_path, pages):
             c.drawImage(clean_png, front_x0, 0, width=trim_w + bleed, height=total_h, preserveAspectRatio=False)
             break
 
-    # Back Cover Clinical Synopsis (Safe margins, clean bottom-right for KDP ISBN barcode)
     bx = back_x0 + 0.85 * inch
     bw = trim_w - 1.70 * inch
     by = bleed + trim_h - 1.15 * inch
@@ -531,7 +513,6 @@ def build_cover(pdf_path, pages):
 
 
 def build_epub(epub_path):
-    """Generates clean, Kindle-ready Reflowable EPUB with cover and full TOC"""
     book = epub.EpubBook()
     book.set_identifier("pediatric-rare-diseases-2026-moinul")
     book.set_title("Pediatric Textbook of Rare Diseases Diagnosis 2026-2027")
@@ -562,7 +543,6 @@ def build_epub(epub_path):
     spine_items = ["nav"]
     toc_links = []
 
-    # Copyright & Preface Chapter
     c_intro = epub.EpubHtml(title="Copyright & Preface", file_name="preface.xhtml", lang="en")
     c_intro.add_item(style)
     c_intro.content = """
@@ -603,6 +583,18 @@ def build_epub(epub_path):
                     parts.append(f"<p><strong>KEY POINT:</strong> {rest}</p>")
                 else:
                     parts.append(f"<p>{bp}</p>")
+            if "figure" in sec and os.path.exists(sec["figure"].get("file", "")):
+                fig_f = sec["figure"]["file"]
+                img_id = os.path.basename(fig_f).replace(".", "_")
+                with open(fig_f, "rb") as img_fp:
+                    ep_img = epub.EpubImage(
+                        uid=img_id,
+                        file_name=f"images/{os.path.basename(fig_f)}",
+                        media_type="image/jpeg",
+                        content=img_fp.read()
+                    )
+                    book.add_item(ep_img)
+                parts.append(f"<div style='text-align:center;margin:12px 0;'><img src='images/{os.path.basename(fig_f)}' style='max-width:100%;height:auto;'/><p><strong>{sec['figure']['caption']}</strong></p></div>")
             if "table" in sec:
                 tbl = sec["table"]
                 parts.append("<table><thead><tr>")

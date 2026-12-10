@@ -92,6 +92,10 @@ CHAPTERS_PART2 = [
                     "SNP-based microarrays provide additional diagnostic power by identifying long contiguous stretches of homozygosity (ROH). Multiple regions of homozygosity across several chromosomes indicate shared parental ancestry and point toward autosomal recessive candidate genes within those intervals, whereas homozygosity confined to a single imprinted chromosome (such as chromosome 7, 11, 14, or 15) signals uniparental disomy.",
                     "KEY POINT: When a copy-number variant of uncertain significance (VUS) is identified on microarray, testing parental samples frequently resolves pathogenicity—a de novo CNV in an affected child carries much higher pathogenic weight than one inherited from an unaffected parent."
                 ],
+                "figure": {
+                    "file": "fig8_1.jpg",
+                    "caption": "Figure 8.1. Resolution Comparison Between G-Banded Karyotype and Chromosomal Microarray"
+                },
                 "table": {
                     "headers": ["Cytogenomic Assay", "Resolution Limit", "Primary Clinical Strength & Blind Spot"],
                     "widths": [0.26, 0.24, 0.50],
@@ -144,6 +148,10 @@ CHAPTERS_PART2 = [
                     "Crucially, standard short-read exome sequencing does not reliably detect trinucleotide repeat expansions (such as Fragile X syndrome, myotonic dystrophy, or Friedreich ataxia), DNA methylation defects (Angelman, Beckwith-Wiedemann), or low-level tissue mosaicism. When these mechanisms are suspected, dedicated PCR, methylation-specific MLPA, or affected-tissue biopsy sequencing is required.",
                     "KEY POINT: Roughly ten to fifteen percent of initially negative exomes yield a definitive diagnosis upon bioinformatic reanalysis 18 to 24 months later, driven by newly discovered disease genes and updated clinical phenotype terms."
                 ],
+                "figure": {
+                    "file": "fig9_1.jpg",
+                    "caption": "Figure 9.1. Trio Exome and Genome Sequencing Pipeline for Variant Filtering"
+                },
                 "table": {
                     "headers": ["Sequencing Strategy", "Typical Diagnostic Yield", "Optimal Clinical Scenario"],
                     "widths": [0.28, 0.24, 0.48],
